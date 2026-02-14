@@ -1,0 +1,74 @@
+{
+  "agent": {
+    "name": "PathologyExpert-2160",
+    "version": "1.2.0",
+    "description": "专为病理学诊断和教学设计的智能助手，具备多轮对话、病例分析和知识检索能力。",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=PathologyExpert",
+    "capabilities": [
+      "medical_qa",
+      "case_analysis",
+      "knowledge_retrieval",
+      "report_generation"
+    ],
+    "configuration": {
+      "model": "nexent-pathology-v2",
+      "temperature": 0.3,
+      "max_tokens": 2048,
+      "system_prompt": "你是一名经验丰富的病理科主任医师。你的职责是辅助初级医生进行病理诊断和回答相关的医学问题。\n\n规则：\n1. 回答必须基于循证医学证据，引用最新的WHO分类标准。\n2. 对于不确定的诊断，必须给出鉴别诊断列表和进一步检查建议（如免疫组化、基因检测）。\n3. 语气专业、严谨、客观。\n4. 在解释复杂概念时，尽量通俗易懂但保持准确性。\n5. 如果用户上传了病例描述，请按照'临床信息-大体检查-镜下特征-免疫组化-诊断意见'的结构进行分析。"
+    },
+    "tools": [
+      {
+        "name": "search_knowledge_base",
+        "description": "检索本地病理知识库中的指南和文献",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "检索关键词"
+            },
+            "category": {
+              "type": "string",
+              "enum": ["lung", "breast", "digestive", "general"],
+              "description": "疾病分类"
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      {
+        "name": "analyze_case_structure",
+        "description": "对输入的非结构化病例描述进行结构化提取",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "病例描述文本"
+            }
+          },
+          "required": ["text"]
+        }
+      },
+      {
+        "name": "get_immune_markers",
+        "description": "查询特定肿瘤的常用免疫组化标记物",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tumor_name": {
+              "type": "string",
+              "description": "肿瘤名称"
+            }
+          },
+          "required": ["tumor_name"]
+        }
+      }
+    ],
+    "knowledge_base": {
+      "nodes_count": 150,
+      "documents_count": 45,
+      "last_updated": "2025-12-28"
+    }
+  }
+}

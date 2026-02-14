@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  nexent-runtime:
+    image: nexent/runtime:latest
+    container_name: nexent_runtime
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./agent_pathology_knowledge_assistant.json:/app/agent.json
+    environment:
+      - AGENT_CONFIG_PATH=/app/agent.json
+      - PORT=8000
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    networks:
+      - nexent-network
+
+networks:
+  nexent-network:
+    driver: bridge
